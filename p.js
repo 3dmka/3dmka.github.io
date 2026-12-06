@@ -24,7 +24,7 @@
             ping(srv.url, function (ok) {
                 rows[i] = { title: (ok ? '🟢 ' : '🔴 ') + srv.name, subtitle: srv.url, srv: srv };
                 if (++done === list.length) {
-                    Lampa.Select.show({
+                    origSelect({
                         title: 'Мои парсеры',
                         items: rows,
                         onSelect: function (sel) {
@@ -43,22 +43,19 @@
         });
     }
 
+    var origSelect = Lampa.Select.show;
+    Lampa.Select.show = function (params) {
+        if (params && params.title && params.title.indexOf('Меню смены парсера') !== -1) {
+            showList(true);
+            return;
+        }
+        return origSelect.apply(this, arguments);
+    };
+
     Lampa.SettingsApi.addParam({
         component: 'parser',
         param: { name: 'dm_parsers_btn', type: 'button' },
         field: { name: 'Мои парсеры', description: 'Личный список серверов' },
         onChange: function () { showList(false); }
-    });
-
-    Lampa.Listener.follow('torrent', function (e) {
-        if (e.type === 'render' && e.body) {
-            setTimeout(function () {
-                var btn = e.body.find('.selector').first();
-                if (btn.length && !btn.data('dm_hooked')) {
-                    btn.data('dm_hooked', true);
-                    btn.off('hover:enter').on('hover:enter', function () { showList(true); });
-                }
-            }, 300);
-        }
     });
 })();
