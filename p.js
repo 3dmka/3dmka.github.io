@@ -6,7 +6,7 @@
         { name: 'Maxvol Jackett', url: 'https://jac.maxvol.pro', key: '1' },
         { name: 'JacRed.su', url: 'https://jacred.su', key: '' },
         { name: 'Jac-red.ru', url: 'https://jac-red.ru', key: '' },
-        { name: 'Viewbox', url: 'https://jackred.viewbox.dev', key: 'viewbox' }
+        { name: 'Viewbox', url: 'https://jacred.viewbox.dev', key: 'viewbox' }
     ];
 
     function ping(u, cb) {
