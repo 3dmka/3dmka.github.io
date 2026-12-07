@@ -58,4 +58,13 @@
         field: { name: 'Мои парсеры', description: 'Личный список серверов' },
         onChange: function () { showList(false); }
     });
-})();
+
+    Lampa.Listener.follow('torrent', function (ev) {
+        if (ev.type === 'render' && ev.body) {
+            var cur = Lampa.Storage.get('jackett_url', '');
+            var found = list.filter(function (s) { return s.url === cur; })[0];
+            if (found) setTimeout(function () { ev.body.find('.selector').first().text(found.name); }, 400);
+        }
+    });
+    
+    })(); 
