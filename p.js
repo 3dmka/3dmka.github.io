@@ -31,6 +31,8 @@
                             Lampa.Storage.set('jackett_url', sel.srv.url);
                             Lampa.Storage.set('jackett_key', sel.srv.key);
                             Lampa.Storage.set('parser_torrent_type', 'jackett');
+                            Lampa.Storage.set('jackett_name', sel.srv.name);
+
                             Lampa.Noty.show('Выбран: ' + sel.srv.name);
                             if (fromTorrents) Lampa.Activity.replace();
                         },
@@ -59,12 +61,17 @@
         onChange: function () { showList(false); }
     });
 
-    Lampa.Listener.follow('torrent', function (ev) {
-        if (ev.type === 'render' && ev.body) {
-            var cur = Lampa.Storage.get('jackett_url', '');
-            var found = list.filter(function (s) { return s.url === cur; })[0];
-            if (found) setTimeout(function () { ev.body.find('.selector').first().text(found.name); }, 400);
+        setInterval(function () {
+        var cur = Lampa.Storage.get('jackett_url', '');
+        var found = list.filter(function (s) { return s.url === cur; })[0];
+        if (found) {
+            $('.torrent-filter .selector, .explorer__files-head .selector').each(function () {
+                var el = $(this);
+                if (el.text().indexOf('Jackett') !== -1 || el.text().indexOf('JacRed') !== -1 || el.text().indexOf('ByLampa') !== -1) {
+                    el.text(found.name);
+                }
+            });
         }
-    });
+    }, 800);
     
     })(); 
